@@ -70,7 +70,7 @@ input[type=text],input:not([type]),select{width:100%;min-height:50px;padding:10p
   </div>
 
   <div class="card" id="saleCard" hidden>
-    <div class="modes" id="kind"><button type="button" data-k="sale" class="on">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button></div>
+    <div class="modes" id="kind"><button type="button" data-k="sale" class="on">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button><button type="button" data-k="sta" style="grid-column:1/-1">Personnel</button></div>
     <p class="notice" id="offline" hidden>Pas de connexion : la vente reste sur ce téléphone et partira toute seule.</p>
     <div class="field"><span>Produit</span><div class="seg2" id="prodBtns"></div><input type="hidden" id="prod"></div>
     <label class="field"><span>Client</span><input id="cli" autocomplete="off" placeholder="Choisir ou écrire un nom"><div class="res" id="cliRes" hidden></div></label>
@@ -95,7 +95,7 @@ input[type=text],input:not([type]),select{width:100%;min-height:50px;padding:10p
   </div>
 
   <div class="card" id="regCard" hidden>
-    <div class="modes" id="kind2"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg" class="on">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button></div>
+    <div class="modes" id="kind2"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg" class="on">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button><button type="button" data-k="sta" style="grid-column:1/-1">Personnel</button></div>
     <label class="field"><span>Client</span><input id="rcli" autocomplete="off" placeholder="Choisir le client"><div class="res" id="rcliRes" hidden></div></label>
     <p class="adv" id="rdue" hidden style="background:var(--warn-bg);color:var(--warn)"></p>
     <label class="field"><span>Montant reçu</span><input id="ramt" inputmode="decimal" class="mono" autocomplete="off"></label>
@@ -112,14 +112,14 @@ input[type=text],input:not([type]),select{width:100%;min-height:50px;padding:10p
   </div>
 
   <div class="card" id="valCard" hidden>
-    <div class="modes" id="kind3"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val" class="on">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button></div>
+    <div class="modes" id="kind3"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val" class="on">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button><button type="button" data-k="sta" style="grid-column:1/-1">Personnel</button></div>
     <p class="notice">Virements notés par les agents : vérifie que l’argent est arrivé sur le compte, puis valide. Tant que ce n’est pas validé, ce n’est pas compté dans la caisse.</p>
     <div id="valList" class="hist"></div>
     <p class="err" id="valErr" hidden></p>
   </div>
 
   <div class="card" id="cliCard" hidden>
-    <div class="modes" id="kind4"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli" class="on">Clients</button></div>
+    <div class="modes" id="kind4"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli" class="on">Clients</button><button type="button" data-k="sta" style="grid-column:1/-1">Personnel</button></div>
     <div id="cliTop" class="cl-sum"></div>
     <div id="cliListBox">
       <input id="cliQ" type="search" autocomplete="off" placeholder="Chercher un client" aria-label="Chercher un client" style="width:100%;min-height:50px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:1.05rem;color:var(--ink)">
@@ -127,6 +127,11 @@ input[type=text],input:not([type]),select{width:100%;min-height:50px;padding:10p
       <div id="cliRows" class="hist" style="margin-top:10px"></div>
     </div>
     <div id="cliDet" hidden></div>
+  </div>
+
+  <div class="card" id="staCard" hidden>
+    <div class="modes" id="kind5"><button type="button" data-k="sale">Vente</button><button type="button" data-k="reg">Règlement</button><button type="button" data-k="val">Virements<b class="vb" hidden></b></button><button type="button" data-k="cli">Clients</button><button type="button" data-k="sta" class="on" style="grid-column:1/-1">Personnel</button></div>
+    <div id="staBody"></div>
   </div>
 
   <div class="hist" id="hist"></div>
@@ -242,7 +247,7 @@ function render(){
   var hasName=!!data.name,on=connected();
   $('nameCard').hidden=hasName;$('whoName').textContent=data.name;
   $('connCard').hidden=!hasName||on;
-  $('saleCard').hidden=!(hasName&&on&&kind==='sale');$('regCard').hidden=!(hasName&&on&&kind==='reg');$('valCard').hidden=!(hasName&&on&&kind==='val');$('cliCard').hidden=!(hasName&&on&&kind==='cli');renderVal();renderCli();
+  $('saleCard').hidden=!(hasName&&on&&kind==='sale');$('regCard').hidden=!(hasName&&on&&kind==='reg');$('valCard').hidden=!(hasName&&on&&kind==='val');$('cliCard').hidden=!(hasName&&on&&kind==='cli');$('staCard').hidden=!(hasName&&on&&kind==='sta');$('hist').hidden=(kind==='sta');renderVal();renderCli();
   if(fillProd()&&!$('price').value)onProd();refresh();renderHist();
 }
 function orderCode(id){return String(id||'').slice(-6).toUpperCase()}
@@ -277,7 +282,60 @@ function submit(unpaid){
   if(!clients().some(function(c){return c[0]===s.client})&&data.view)data.view.clients.push([s.client,n]);
   save();reset();renderHist();pop(unpaid?'Commande saisie ✓ : l’agent l’encaissera':'Vente enregistrée ✓');sync();
 }
-function setKind(k){kind=k;if(k!=='cli')cliSel=null;render();if(k==='val')vLoad();if(k==='cli')cliLoad()}
+/* ---- onglet Personnel : salaires et avances, protégé par un code ; les virements sortent du compte Mohcine ---- */
+var sta=null,staOff=0,staSel=null,staKind='',staMode='virement',staErr='',staBusy=false;
+function staPer(k){var m=String(k||'');return m.length===10?'sem. du '+m.slice(8,10)+'/'+m.slice(5,7):m.slice(5,7)+'/'+m.slice(0,4)}
+function staLoad(){
+  if(!data.pin){staRender();return}
+  api('quickStaff',{pin:data.pin,off:staOff}).then(function(j){sta=j;staErr='';staRender()},function(e){if(e.code==='pin'||e.code==='nopin'){data.pin='';save()}staErr=e.code==='network'?'Pas de connexion. Réessaie.':e.message;staRender()});
+}
+function staRender(){
+  var b=$('staBody');if(!b)return;var h='';
+  if(!data.pin){
+    h='<p class="notice">Écris le code du personnel (donné par le responsable). Il est gardé sur ce téléphone.</p><label class="field"><span>Code du personnel</span><input id="staPin" autocomplete="off" maxlength="12"></label>'+(staErr?'<p class="err">'+esc(staErr)+'</p>':'')+'<button class="go" type="button" data-sta-pin="1">Entrer</button>';
+  }else if(!sta){h=staErr?'<p class="err">'+esc(staErr)+'</p><button class="link" type="button" data-sta-retry="1">Réessayer</button>':'<p class="notice">Chargement…</p>';}
+  else if(staSel){
+    var s=sta.staff.find(function(x){return x.id===staSel});if(!s){staSel=null;return staRender()}
+    var rest=Math.max(0,s.salary-s.paid),isS=staKind==='salaire',ded=isS&&s.adv>0?Math.min(s.adv,rest):0;
+    h='<button class="link" type="button" data-sta-back="1">← Retour</button><h3 style="margin:0">'+esc(s.name)+' · '+(isS?'Verser le salaire':'Donner une avance')+'</h3>'
+      +(isS?'<div class="sum"><span>Reste à verser ('+esc(staPer(s.key))+')</span><b class="mono">'+fmt(rest)+' DH</b></div>':'')
+      +'<label class="field"><span>Montant donné (DH)</span><input id="staAmt" inputmode="decimal" class="mono" autocomplete="off" value="'+(isS&&rest-ded>0?cents2in(rest-ded):'')+'"></label>'
+      +(isS&&s.adv>0?'<label class="field"><span>Avance déduite (DH) · avance en cours '+fmt(s.adv)+'</span><input id="staDed" inputmode="decimal" class="mono" autocomplete="off" value="'+(ded?cents2in(ded):'')+'"></label>':'')
+      +'<div><div class="lg" style="margin-bottom:6px">Payé par</div><div class="modes" id="staModes"><button type="button" data-sm="virement" class="'+(staMode==='virement'?'on':'')+'">Virement (compte Mohcine)</button><button type="button" data-sm="especes" class="'+(staMode==='especes'?'on':'')+'">Espèces (tiroir caisse)</button></div></div>'
+      +(staErr?'<p class="err">'+esc(staErr)+'</p>':'')+'<button class="go" type="button" data-sta-go="1"'+(staBusy?' disabled':'')+'>Enregistrer</button>';
+  }else{
+    h='<div class="modes"><button type="button" data-sta-off="0" class="'+(staOff===0?'on':'')+'">Période en cours</button><button type="button" data-sta-off="-1" class="'+(staOff===-1?'on':'')+'">Période précédente</button></div>'
+      +(staErr?'<p class="err">'+esc(staErr)+'</p>':'')
+      +(sta.staff.length?'<div class="hist">'+sta.staff.map(function(s){var rest=s.salary-s.paid;return '<div class="it" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>'+esc(s.name)+'</b><small>'+(s.role?esc(s.role)+' · ':'')+(s.freq==='semaine'?'par semaine ':'par mois ')+fmt(s.salary)+' · '+esc(staPer(s.key))+(s.adv>0?' · avance '+fmt(s.adv):'')+'</small></div><b class="mono">'+(s.salary>0?(rest>0?fmt(rest)+' DH':'payé ✓'):'—')+'</b></div><div class="modes" style="margin-top:8px"><button type="button" data-sta-sal="'+esc(s.id)+'">Verser le salaire</button><button type="button" data-sta-adv="'+esc(s.id)+'">Avance</button></div></div>'}).join('')+'</div>':'<p class="notice">Aucune personne enregistrée. Le responsable les ajoute dans la caisse.</p>')
+      +(sta.hist&&sta.hist.length?'<div class="lg">Derniers versements</div><div class="hist">'+sta.hist.map(function(x){return '<div class="it"><div><b>'+esc(x.n)+'</b><small>'+(x.k==='avance'?'Avance':'Salaire '+esc(staPer(x.mo)))+' · '+esc(x.d)+(x.m?' · '+esc(x.m):'')+'</small></div><b class="mono">'+fmt((x.c||0)+(x.ded||0))+'</b></div>'}).join('')+'</div>':'')
+      +'<button class="link" type="button" data-sta-out="1">Verrouiller le personnel</button>';
+  }
+  b.innerHTML=h;
+}
+function staWire(){
+  $('kind5').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b)setKind(b.dataset.k)});
+  $('staBody').addEventListener('click',function(e){
+    var b;
+    if(e.target.closest('[data-sta-pin]')){var v=$('staPin').value.trim();if(v.length<4){staErr='Le code fait au moins 4 caractères.';return staRender()}data.pin=v;save();staErr='';sta=null;staRender();staLoad();return}
+    if(e.target.closest('[data-sta-retry]')){staErr='';staLoad();return}
+    if(e.target.closest('[data-sta-out]')){data.pin='';save();sta=null;staSel=null;staRender();return}
+    if(e.target.closest('[data-sta-back]')){staSel=null;staErr='';staRender();return}
+    if((b=e.target.closest('[data-sta-off]'))){staOff=+b.dataset.staOff;sta=null;staRender();staLoad();return}
+    if((b=e.target.closest('[data-sta-sal]'))){staSel=b.dataset.staSal;staKind='salaire';staErr='';staRender();return}
+    if((b=e.target.closest('[data-sta-adv]'))){staSel=b.dataset.staAdv;staKind='avance';staErr='';staRender();return}
+    if((b=e.target.closest('[data-sm]'))){staMode=b.dataset.sm;Array.prototype.forEach.call($('staModes').children,function(x){x.classList.toggle('on',x.dataset.sm===staMode)});return}
+    if(e.target.closest('[data-sta-go]')){
+      var c=parseMoney($('staAmt').value),d=$('staDed')&&$('staDed').value.trim()?parseMoney($('staDed').value):0;
+      if(c==null||d==null||c<0||d<0||c+d<=0){staErr='Écris le montant.';return staRender()}
+      if(staKind==='avance'&&!(c>0)){staErr='Écris le montant de l’avance.';return staRender()}
+      if(!navigator.onLine){staErr='Pas de connexion : réessaie quand le réseau revient.';return staRender()}
+      staBusy=true;staErr='';staRender();
+      api('quickPay',{pin:data.pin,id:newId(),by:data.name,staff:staSel,kind:staKind,cents:c,ded:d,mode:staMode,off:staOff}).then(function(j){sta=j;staBusy=false;staSel=null;staErr='';staRender();pop('Enregistré ✓')},function(e){staBusy=false;staErr=e.code==='network'?'Pas de connexion. Rien n’a été enregistré.':e.message;if(e.code==='pin'){data.pin='';save();sta=null;staSel=null}staRender()});
+    }
+  });
+}
+
+function setKind(k){kind=k;if(k!=='cli')cliSel=null;render();if(k==='val')vLoad();if(k==='cli')cliLoad();if(k==='sta'){staSel=null;staErr='';staLoad()}}
 /* ---- onglet Clients : crédits et avances ---- */
 var cliSel=null,cliMode='due',cliDet=null;
 function cliBal(id){var v=data.view||{};return ((v.due||{})[id]||0)-((v.adv||{})[id]||0)}
@@ -488,6 +546,7 @@ function init(){
   $('kind2').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b)setKind(b.dataset.k)});
   $('kind3').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b)setKind(b.dataset.k)});
   $('hist').addEventListener('click',function(e){var b=e.target.closest('[data-cp]');if(b)copyCode(b.dataset.cp)});
+  staWire();
   $('kind4').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b)setKind(b.dataset.k)});
   $('cliQ').addEventListener('input',renderCli);
   $('cliModes').addEventListener('click',function(e){var b=e.target.closest('button[data-cm]');if(b){cliMode=b.dataset.cm;renderCli()}});
